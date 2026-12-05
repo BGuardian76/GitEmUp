@@ -6,6 +6,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Checks before committing: the lines being added are checked for possible secrets (GitHub, GitLab, Azure DevOps, AWS, Azure, Google, Slack, Stripe, npm, OpenAI and other tokens and keys, private keys, passwords in URLs and connection strings, hardcoded passwords) and for files that usually hold secrets (`.env`, SSH private keys, keystores…). The same check warns about files newly over a size limit (5 MB by default), files Git LFS should have handled but were staged in full, and commits straight onto a protected branch (`main`, `master`, `release/*` by default, plus branches Azure DevOps protects with a blocking policy). Nothing is blocked: a dialog lists the findings, with values masked, and offers **Unstage**, **Add to .gitignore**, **Track with LFS**, **Ignore** and **Commit anyway**.
+- Checks before pushing: the commits the remote doesn't have yet get the same secret check, catching commits made outside GitEmUp, and a force push to a protected branch always asks first.
+- **Settings → Security**: turn each check on or off (the secret check also per repository), set the size limit and protected branch patterns, and manage ignored findings. Files with ignored findings show an eye-off icon in the Changes panel.
+- **Repository → Security…**: a Security window that scans every commit on every branch, remote branch, tag and the stash (findings grouped by secret, marked **Pushed** or **Local only**, with advice on what to do), the current files, and credentials in `.git` (the former Credential leak check). Scans show progress and can be cancelled.
+- Dependency vulnerabilities: the Security window's **Dependencies** tab lists known vulnerabilities in pinned package versions, with severity and CVSS score, CVE or advisory id, the fixed version and the file that pins it. The built-in check reads Cargo, npm, Yarn, pnpm, Poetry, Pipenv, pip `requirements*.txt`, Go, Composer, Bundler and NuGet lockfiles plus GitHub Actions workflows, and looks them up in OSV.dev after asking (only ecosystem, name and version are sent). **osv-scanner**, **trivy** or **grype** can be used instead when installed; one that isn't shows how to install it. **Settings → Security → Default checker** picks the one the tab opens with.
+- Pull requests: unread pull requests (never opened, or with new activity since) show a blue dot and a bold title; the **Open** tab and the Repositories Hub badge count them, one by one.
+- Pull Requests window: a header button hides the list so the pull request fills the window, and windows narrower than 700 px show the list or the pull request, with **Back to the list**.
+- New version notifications: at startup, at most once a day, GitEmUp asks GitHub for its latest release and when a newer one is out shows a system notification and adds an entry under the toolbar's bell, once per version; clicking the entry opens the release page. The About dialog shows whether you're up to date, with **Check now**. Nothing about you is sent and nothing installs by itself; turn it off in **Settings → Workflow**.
+
+### Changed
+- The **Credential leak check** moved from the Repository menu into the Security window's **Credentials in .git** tab.
+- Azure DevOps: the description's 4000-character limit is shown as you type, and Create and Save wait until the text fits.
+- Azure DevOps: **Merge** waits for Azure to finish completing the pull request and reports merge conflicts or policy rejections.
+- The command palette's cherry-pick list shows only commits that aren't on the current branch yet.
+
+### Fixed
+- Files handled by Git LFS or git-crypt were staged without their filter, committing the full LFS file or the unencrypted file. They're now staged through git; staging only some lines of such a file is refused with a message.
+- Cherry-picking a commit already on the current branch, or a merge commit, is refused with a message instead of adding an empty commit. Palette cherry-picks open the Changes tab on conflicts, and cherry-pick and revert errors are shown instead of failing silently.
+- Reverting a merge commit, or a commit whose changes are already undone, is refused with a message instead of failing silently or adding an empty commit.
 
 ## [0.4.21] - 2026-11-26
 ### Added
