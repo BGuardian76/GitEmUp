@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.4.22] - 2026-12-05
 ### Added
 - Checks before committing: the lines being added are checked for possible secrets (GitHub, GitLab, Azure DevOps, AWS, Azure, Google, Slack, Stripe, npm, OpenAI and other tokens and keys, private keys, passwords in URLs and connection strings, hardcoded passwords) and for files that usually hold secrets (`.env`, SSH private keys, keystores…). The same check warns about files newly over a size limit (5 MB by default), files Git LFS should have handled but were staged in full, and commits straight onto a protected branch (`main`, `master`, `release/*` by default, plus branches Azure DevOps protects with a blocking policy). Nothing is blocked: a dialog lists the findings, with values masked, and offers **Unstage**, **Add to .gitignore**, **Track with LFS**, **Ignore** and **Commit anyway**.
 - Checks before pushing: the commits the remote doesn't have yet get the same secret check, catching commits made outside GitEmUp, and a force push to a protected branch always asks first.
