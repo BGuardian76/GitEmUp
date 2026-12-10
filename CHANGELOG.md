@@ -6,6 +6,40 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- **Providers window** (**Explore → Providers…**, **Settings → Authentication → Open Providers window** or the command palette): your accounts grouped by provider with a status dot, plus your self-hosted servers. An account's **Overview** checks the connection (GitHub: name, token scopes, expiry and rate limit; Azure DevOps: each organization or collection), edits its Azure organizations and lists the repositories that use it.
+- Providers window → **Repositories**: the repositories of a GitHub or Azure DevOps account (cloud or server), marked when they're already in the Repositories Hub, with a filter, **Open**, **Clone**, **Clone selected…** and **Open on web**.
+- Repository administration from the Repositories tab (GitHub and Azure DevOps): **New repository**; a settings dialog to rename (optionally re-pointing your local clone's remote), edit the description and visibility (GitHub), change the default branch, archive (GitHub) or disable (Azure DevOps); and **Delete**, which asks you to type the repository's name. Several repositories can be archived or unarchived at once. The local clone is never touched.
+- Read-only tabs in the repository settings dialog: **Branch rules** (GitHub branch protection and rulesets, Azure DevOps branch policies), **Access** (GitHub collaborators and teams, Azure DevOps project teams) and **Webhooks** (GitHub webhooks with their last delivery, Azure DevOps service hooks).
+- Rate limits (GitHub and Azure DevOps): when a service says to slow down, requests wait up to a minute with a banner in every window (with **Cancel**) and retry; longer waits fail at once with when to try again, without contacting the service. Limits are tracked per account, and the Providers window's **Overview** shows each account's remaining quota and reset time.
+- **Move wizard** (Remotes window, the Hub's repository menu, a Hub folder header, or the Providers window's Repositories tab): move repositories to GitHub or Azure DevOps. It creates the target (or reuses an empty one), pushes every branch and tag, renames branches on the way if you want (with a **master → main** suggestion), copies Git LFS files, sets the default branch and assigns the target account. It can then switch the local remote (keeping the old one under another name) and archive or disable the source after a separate confirmation. Several repositories can be moved at once, including ones you haven't cloned, with progress per repository, **Retry** and **Cancel**.
+- Releases from tags (GitHub, GitLab and Gitea): **Create Release on…** in the Tags panel's tag menu, and a **Then create a release** checkbox in **Create tag**. The release notes start from the tag message and can be written by the AI; options such as draft, pre-release and latest appear when the service supports them. Tags with a release show a clickable badge. The tag is pushed first if the remote doesn't have it.
+- AI release notes in **Create tag**: a **Since** picker (the nearest earlier tag by default) and an AI button that writes the tag message from the commits since then. The prompt is set in **Settings → AI**, globally or per repository.
+- AI generation shows the seconds elapsed and a **Cancel** button, and closing the form cancels it.
+- Push to a chosen remote: when a repository has several remotes, the Push button shows where it pushes (**Push → origin**), and **Push to…** in the push menu lets you pick another, with **Remember for this branch**. If nothing says which remote to use, GitEmUp asks. **Settings → Workflow** has an option to ask on every push.
+- Notes: several notes per repository, listed beside the editor:
+  - **Local notes** and **branch notes**. A branch with a note shows a note icon in the branch tree, with its first line as the tooltip, and the branch menu has **Branch note…**.
+  - **Repository files** (such as `NOTES.md`), edited in place so you can commit them.
+  - Templates, rename, delete and a count of open tasks.
+- Notes: **Search notes (all repositories)…** from the command palette or the Notes header, opening the note in its repository's window. Secret blocks are never searched.
+- Notes: secret blocks (```` ```secret ````) are stored encrypted, hidden in the editor until the cursor enters them, and offer **Reveal** and **Copy** in the preview.
+- Notes: a history of each note (the last 50 versions) that can be read, restored or cleared.
+- Notes: links in the preview, where commit hashes and branch names in `code` open History, `!12` opens the pull request and `#12` opens the issue or work item.
+- Notes: a new editor with Markdown highlighting, list continuation, find (**Ctrl/Cmd+F**) and **Ctrl/Cmd+B / I / K**, plus **Write**, **Split** and **Preview** views and a **Code block** toolbar button.
+- **Copy** button on code blocks in every Markdown preview (notes, pull requests, tag messages, the Markdown preview window), shown on hover.
+
+### Changed
+- Account and self-hosted server settings moved from **Settings → Authentication** to the Providers window; Settings keeps the per-repository account choice.
+- The AI commit prompt now includes the branch name and recent commit subjects, so messages follow the repository's style. The AI pull request prompt includes the repository's pull request template, linked work items and the commit list, and fills in the description's text instead of replacing it. Custom prompts get these only through the new placeholders listed in **Settings → AI**.
+- Fetch and Pull dialogs start on the remote the current branch tracks. Pull pulls the branch it tracks there, even when its name is different.
+- Remote lists show the main remote first (`remote.pushDefault`, then `origin`).
+
+### Fixed
+- Push, Force push, Sync notes, Create pull request, pull request and CI detection and the release tag check used the alphabetically first remote instead of the branch's own, for example after adding a second remote.
+- Notes edits could be lost when switching repository, leaving the tab or closing the window. Edits are now saved at those moments, kept through a crash or quit, and other windows on the same repository reload or offer **Load theirs / Keep mine**. A damaged notes file is restored from its latest saved version.
+- An AI generation that timed out kept the AI tool running in the background.
+- Pushing, deleting or listing tags and other network actions no longer freeze other windows while they wait.
+
 
 ## [0.4.22] - 2026-12-05
 ### Added
