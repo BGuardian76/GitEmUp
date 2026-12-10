@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.4.30] - 2026-12-10
 ### Added
 - **Providers window** (**Explore → Providers…**, **Settings → Authentication → Open Providers window** or the command palette): your accounts grouped by provider with a status dot, plus your self-hosted servers. An account's **Overview** checks the connection (GitHub: name, token scopes, expiry and rate limit; Azure DevOps: each organization or collection), edits its Azure organizations and lists the repositories that use it.
 - Providers window → **Repositories**: the repositories of a GitHub or Azure DevOps account (cloud or server), marked when they're already in the Repositories Hub, with a filter, **Open**, **Clone**, **Clone selected…** and **Open on web**.
@@ -39,7 +41,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Notes edits could be lost when switching repository, leaving the tab or closing the window. Edits are now saved at those moments, kept through a crash or quit, and other windows on the same repository reload or offer **Load theirs / Keep mine**. A damaged notes file is restored from its latest saved version.
 - An AI generation that timed out kept the AI tool running in the background.
 - Pushing, deleting or listing tags and other network actions no longer freeze other windows while they wait.
-
 
 ## [0.4.22] - 2026-12-05
 ### Added
