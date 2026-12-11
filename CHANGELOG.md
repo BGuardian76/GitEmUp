@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- **Repo Health** (Repositories Hub toolbar, or a Hub folder's menu): checks every repository in the Hub, or in one folder, and lists what needs attention, worst first. Missing folders, credentials stored in `.git`, a merge or rebase left in progress, no remote or no upstream, branches behind or with unpushed commits, branches whose upstream is gone, merged and stale branches, tracked build output (`node_modules`, `target`, `bin`/`obj`…), uncommitted changes, an old last fetch and old stashes. Thresholds for stale branches and old stashes are set in the window.
+- Repo Health fixes, each previewed and confirmed: delete merged branches, delete branches whose upstream is gone (unmerged ones need an explicit tick) and remove credentials from `.git`. Deleted branches go to the branch recovery history.
+- Repo Health security checks, from the last scans of each repository: secrets in pushed commits and critical or high vulnerabilities (problems), secrets only in local commits or in the current files and other vulnerabilities (warnings), and scans never run or older than a set number of days (30 by default). Each has **Open in Security**, which runs that scan when there are no results to show.
+- Repo Health **Scan selected**: tick repositories and scans (dependencies, secrets in files, secrets in history) and run them one repository at a time, with progress and **Stop**. Repositories that aren't open in any window can be scanned too.
+- **Scheduled scans** (**Settings → Security**): pick the weekdays, the time, the scans, the dependency checker and the repositories, and GitEmUp scans them while it's open. Only new findings are notified, with a system notification and an entry under the toolbar's bell that opens Repo Health. A scheduled time missed while GitEmUp was closed is offered as **Run now / Skip** when it opens (within 30 minutes it just runs). Scheduled history scans only check commits added since the last scan. **Run now** and the last run's result are shown in Settings, and Repo Health shows a running scan with **Stop**.
+- Dependencies: the built-in check also reads `uv.lock`, `pylock.toml`, installed Python packages (`.venv`/`venv`), .NET project files (`PackageReference`, with `Directory.Packages.props`), `packages.config`, `obj/project.assets.json` and `node_modules/.package-lock.json`. In each project folder a lockfile wins over installed packages, which win over a project file. The tab lists each source with its kind and package count.
+- Dependencies: dependencies written as version ranges with no lockfile (`pyproject.toml`, unpinned `requirements*.txt` lines, `package.json`, .NET floating versions and ranges) are checked at the version an install would get today, looked up on PyPI, npm or nuget.org (only package names are sent). A banner says which files aren't pinned and lists what couldn't be resolved and why (for example, a package from a private feed); those findings are tagged **resolved**, and Repo Health notes it.
+- Dependencies: **Use installed resolver tools** (**Settings → Security**, off by default) works out the whole tree, dependencies of dependencies included, with **uv** or **npm** when installed. They run on a temporary copy of the manifest, never in the repository, and without running its code (`uv pip compile --no-build`, `npm install --package-lock-only --ignore-scripts`). When a tool is missing or fails, the registry lookup is used and the banner says why.
+- Dependencies: development and test dependencies are marked **dev** (npm `devDependencies`, Pipfile `develop`, Composer dev packages, NuGet `PrivateAssets="all"` and test projects), and **Check dev and test dependencies too** (**Settings → Security**, on by default) decides whether they're checked.
+
+### Changed
+- The OSV.dev permission now also covers asking the package registries for the versions of unpinned dependencies; its text says that only package names and versions are sent, never code.
+- Security window scans keep their results for the window whichever started them (the Security window, Repo Health or the schedule), and an open Security window updates when a scan of its repository finishes.
+
+### Fixed
+- The Pull Requests window could stay on "Checking permissions…" forever after sleep or a network change. Connections now time out, and the window shows the error with **Retry**.
+- Other screens could also spin or hang forever on a dead connection (GitLab, Gitea, Bitbucket and Bitbucket Server pull requests and CI, Jira, OSV.dev, pull request details). Every service request now times out, an abandoned fetch no longer stays stuck, and rate-limit refusals and timeouts are no longer retried automatically, so **Cancel** on the rate-limit banner sticks.
+- AI pull request descriptions for Azure DevOps often went over its 4000-character limit. The limit now overrides the template, and a description that's still too long is shortened.
+- Numbered and bulleted lists showed no numbers or bullets in Markdown previews, and a checklist item could show a second, empty checkbox. Checkboxes in numbered lists can now be ticked too.
+- Repo Explorer opened from a Security window for a repository with no open window showed no files.
 
 ## [0.4.30] - 2026-12-10
 ### Added
