@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.4.31] - 2026-12-11
 ### Added
 - **Repo Health** (Repositories Hub toolbar, or a Hub folder's menu): checks every repository in the Hub, or in one folder, and lists what needs attention, worst first. Missing folders, credentials stored in `.git`, a merge or rebase left in progress, no remote or no upstream, branches behind or with unpushed commits, branches whose upstream is gone, merged and stale branches, tracked build output (`node_modules`, `target`, `bin`/`obj`…), uncommitted changes, an old last fetch and old stashes. Thresholds for stale branches and old stashes are set in the window.
 - Repo Health fixes, each previewed and confirmed: delete merged branches, delete branches whose upstream is gone (unmerged ones need an explicit tick) and remove credentials from `.git`. Deleted branches go to the branch recovery history.
