@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.4.32] - 2026-12-15
 ### Added
 - **CI/CD window, rebuilt**: a sidebar with the pipelines (success rate and usual duration) and environments, the runs list and the selected run, in three switchable layouts (columns, list above the run, run across the bottom).
 - CI/CD: find any run with filters sent to the host (pipeline, branch, status, commit, **Started by me**) and **Load more** for older pages. A run that took much longer than its pipeline usually does is marked.
