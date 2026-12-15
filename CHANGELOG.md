@@ -6,6 +6,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- **CI/CD window, rebuilt**: a sidebar with the pipelines (success rate and usual duration) and environments, the runs list and the selected run, in three switchable layouts (columns, list above the run, run across the bottom).
+- CI/CD: find any run with filters sent to the host (pipeline, branch, status, commit, **Started by me**) and **Load more** for older pages. A run that took much longer than its pipeline usually does is marked.
+- CI/CD: **Why it failed** lists a failed run's errors with their job, step, file and line; the file opens at that line in Repo Explorer.
+- CI/CD: **logs** in the app (GitHub Actions, Azure Pipelines, GitLab CI, Bitbucket Pipelines), cleaned of colour codes and timestamps, with folding sections, errors highlighted and search. A running step's log follows as it grows (GitHub only provides a job's log once it finishes).
+- CI/CD: **Re-run failed jobs**, **Re-run** and **Cancel**, **Run pipeline** with the inputs the pipeline file declares (GitHub `workflow_dispatch`, Azure runtime parameters, GitLab variables, Bitbucket custom pipelines), and **Approve / Reject** for deployments waiting on you (GitHub environments, Azure checks and approvals), where the host allows them.
+- CI/CD: **Artifacts** tab: list a run's artifacts with size and expiry and download one or all to a folder kept per repository, as zips or unpacked, with progress and Cancel (GitHub, Azure DevOps, GitLab, Gitea).
+- CI/CD: a notification when the CI runs started by your push finish (**Settings → CI/CD**: on failure, on failure and success, or never).
+- CI/CD: a **Checks** section in commit details and a **Checks** tab in pull requests, with runs and other services' checks, required checks marked (GitHub branch protection and rulesets, Azure DevOps policies), checks still expected, the run's detail and **Re-run failed**.
+- CI/CD: keyboard keys (↑↓ / J K, Home / End, R, L / S / A, O, /) and **?** to list them.
+- **Settings → Authentication → Check CI access**: what the repository's token can do with its CI and the permission that's missing.
+- **Git hooks** run as with git (needs git 2.36 or later): `pre-commit`, `prepare-commit-msg`, `commit-msg` and `post-commit` on commit and amend, `post-rewrite` after amend, and `pre-push` on every push (branches, tags, notes, releases, pull request conflict resolution). A bar shows the running hook with **Cancel**; a failing hook shows its output and offers to go ahead without hooks once. **Settings → Workflow** turns them off and sets their timeout.
+- **Revert** and **cherry-pick** open the message first (with the `-x` origin line as an option); the hooks check it. A stopped revert gets its own banner with **Abort Revert**.
+- **Commit signing** with OpenPGP, X.509 and SSH keys, from your git config: commits, amends, merges, reverts, cherry-picks, rebased commits and annotated tags (**Sign the tag** in Create tag). **Settings → Identity → Commit signing** sets it up for all repositories or one, with a key picker, **Test signing** and **Trust this key for checking** for SSH.
+- Signed commits and tags are marked in History and the Tags list, and a badge in the details checks the signature (good, untrusted, bad, expired, revoked).
+- **CODEOWNERS**: the commit panel shows the owners of the staged files; **Create PR** suggests reviewers from the target branch's CODEOWNERS; **Repository → Manage CODEOWNERS** edits the file with checks as you type, coverage, a **Who owns this?** tester and, on GitHub and GitLab, whether the branch requires a code owner's approval; **Set code owner…** in Repo Explorer and the Changes tab changes one line with a preview.
+- **Settings search** (Ctrl+F) across every tab, a **This repository** tab with every per-repository override and **Remove**, **Export / Import settings** (**Settings → Data**) and **Reset this tab**.
+- Settings for values that were fixed before: git fetch timeout, provider API connect and read timeouts, the longest rate-limit wait and pull requests loaded per list.
+- File filters take globs (`*.ts`, `src/**/test_*`) and exclusions (`!*.lock`), and Alt+click on a status chip shows only that kind of change.
+
+### Changed
+- The CI/CD window is no longer read-only, and clicking a run selects it instead of opening the browser (**Open in browser** is in the run).
+- **Settings → Performance → Commit log limit** is now **Commits loaded per page**.
 
 ## [0.4.31] - 2026-12-11
 ### Added
