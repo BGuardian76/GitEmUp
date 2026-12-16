@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.4.33] - 2026-12-16
 ### Added
 - CI/CD: Azure Pipelines in folders are grouped under their folders in the sidebar, as on Azure's Pipelines page (folders fold, remembered per repository). Runs, badges, Checks and notifications add the folder only when two pipelines share a name.
 - CI/CD: **Find a pipeline** box in the sidebar (more than five pipelines), **Favourites** (star a pipeline) and **Recent** (the last five you started), and a right-click menu on pipelines: **Run…**, add / remove favourite, show its runs, open it.
