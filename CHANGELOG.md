@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- CI/CD: Azure Pipelines in folders are grouped under their folders in the sidebar, as on Azure's Pipelines page (folders fold, remembered per repository). Runs, badges, Checks and notifications add the folder only when two pipelines share a name.
+- CI/CD: **Find a pipeline** box in the sidebar (more than five pipelines), **Favourites** (star a pipeline) and **Recent** (the last five you started), and a right-click menu on pipelines: **Run…**, add / remove favourite, show its runs, open it.
+- CI/CD: **▶ Run** on the selected pipeline. **Run pipeline** has a searchable pipeline list (↑ ↓ Enter) with favourites, recent and folders, and warns when the pipeline can't be started by hand on that branch.
+- CI/CD: **Parameters** in a run's Summary: the values the run was started with. On Azure, every runtime parameter with its display name, including the ones left at their default; changed values first, booleans as ✓ / ✗, and the section folds. GitLab and Bitbucket show the run's variables.
+- CI/CD: **Run again with these values…** opens Run pipeline with a run's pipeline, branch and values. Run pipeline remembers the last values per pipeline (never secrets), with **Reset to defaults**.
+- CI/CD: the run Summary's **Stages** show as cards from left to right or as a timeline with a bar per stage showing when it ran and for how long; **Auto**, **Cards** and **Timeline** buttons choose. A stage line sums it up (*3 of 4 passed · 12m 30s · failed at Deploy*). Azure stages expand to their jobs and steps with durations, the failed step marked; a step opens its log, and a stage opens the Logs tab narrowed to it.
+- CI/CD: **approvals and checks** (Azure) sit in front of the stage they guard: stage approvals, Manual Validation steps, exclusive locks and other checks, each saying where it stands (*Waiting for Release team*, *Approved by Ana*, *Not approved: no answer in time*). Open one for its instructions and every approver's decision and comment, and **Approve** / **Reject** while it waits.
+- CI/CD: runs held at an approval show **Waiting for approval** (hand icon) in the runs list, the badges and Checks, are counted in the sidebar, and are announced once after a push.
+- CI/CD: runs and stages that finished with issues show **Succeeded with warnings** (orange), and stages that didn't run show **Skipped**, as on Azure.
+- **Settings → Tools**: a ▾ list beside **Detect** for the terminal and the editor (also this repository's editor) with the ones installed on this computer. Each system's terminals are recognised and opened with their own options: on Linux, 14 terminals with the desktop's own first; on Windows, Windows Terminal, PowerShell 7 (`pwsh`), Windows PowerShell, Git Bash and cmd; on macOS, Terminal, iTerm, Ghostty, WezTerm, kitty, Alacritty and Warp.
+
+### Changed
+- CI/CD: clicking a status badge (branches, commit graph, pull requests) opens the run in the CI/CD window instead of the browser. Right-click it, or a run in a commit's Checks, for its logs, the runs of its branch, commit or pipeline, or the browser.
+- CI/CD: the run Summary keeps what you expanded and its scroll position when you come back from the Logs tab.
+- CI/CD: on Azure, **Re-run all** starts the new run with the original run's parameters and variables instead of the pipeline file's defaults.
+
+### Fixed
+- Azure DevOps: CI status badges on branches and commits sometimes disappeared until a restart.
+- Azure DevOps: the pipelines list showed only the first page in projects with many pipelines.
+- Reads from the hosts and CI queries are tried once more after a passing network or server failure (the pull request window sometimes needed **Retry**).
+- Windows: a terminal set as `pwsh` or `powershell`, or as a full path, didn't open; an unknown terminal opened cmd instead of saying so.
 
 ## [0.4.32] - 2026-12-15
 ### Added
